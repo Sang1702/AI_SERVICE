@@ -1,0 +1,43 @@
+Đánh giá bằng lời — lựa chọn model_best
+=====================================
+
+Dữ liệu được sắp xếp theo thời gian trong từng user, mã hóa action (view/click/add_to_cart),
+và tạo cửa sổ trượt độ dài 5 để dự đoán bước tiếp theo.
+
+Để tránh rò rỉ giữa train và test (nhiều mẫu từ cùng một user), tập test được tách theo
+user_id (20% user), không trộn ngẫu nhiên từng dòng sequence.
+
+Độ đo:
+- Accuracy: dễ hiểu nhưng có thể lệch nếu lớp không cân bằng.
+- Macro F1: trung bình F1 theo lớp, phù hợp khi cần công bằng giữa các hành vi.
+- Weighted F1 và báo cáo per-class (precision/recall) bổ sung chi tiết.
+
+Kết quả trên tập test:
+{
+  "RNN": {
+    "accuracy": 0.33814432989690724,
+    "f1_macro": 0.1942715627945414,
+    "f1_weighted": 0.19748197941463083
+  },
+  "LSTM": {
+    "accuracy": 0.3402061855670103,
+    "f1_macro": 0.1692307692307692,
+    "f1_weighted": 0.1727200634417129
+  },
+  "BiLSTM": {
+    "accuracy": 0.3216494845360825,
+    "f1_macro": 0.2582458823569654,
+    "f1_weighted": 0.25637263409158784
+  }
+}
+
+Mô hình được chọn làm model_best: **BiLSTM**, vì có Macro F1 cao nhất trên tập test
+(trong ba kiến trúc RNN / LSTM / BiLSTM). Macro F1 được ưu tiên hơn accuracy thuần túy khi các lớp
+gần cân bằng nhưng mô hình có thể “ăn gian” bằng cách luôn dự đoán lớp đa số (accuracy cao nhưng
+không phân biệt được view/click).
+
+Gợi ý lý thuyết (không thay cho số liệu): BiLSTM tận dụng ngữ cảnh hai chiều; LSTM ổn định hơn SimpleRNN
+trên chuỗi dài; SimpleRNN nhẹ nhưng dễ suy giảm gradient. Trên tập dữ liệu và cấu hình hiện tại, kết quả
+thực nghiệm mới là căn cứ chọn model — xem biểu đồ loss/accuracy và confusion matrix trong outputs/plots.
+
+File mô hình: C:\Users\ASUS\Workspace\KT_TQue\user-behavior-project\outputs\models\model_best.keras

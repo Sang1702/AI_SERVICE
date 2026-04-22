@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>E-commerce AI Service Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>E-commerce AI Service</h1>
+        <p class="subtitle">Graph-based recommendation + RAG assistant for end users</p>
+      </div>
+      <div class="topbar-right">
+        <label for="userId">Current user</label>
+        <input id="userId" value="user_1" />
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel kpi-panel">
+        <h2>System Overview</h2>
+        <div class="kpis">
+          <div class="kpi-card">
+            <span>Total Users</span>
+            <strong id="kpiUsers">-</strong>
+          </div>
+          <div class="kpi-card">
+            <span>Total Products</span>
+            <strong id="kpiProducts">-</strong>
+          </div>
+          <div class="kpi-card">
+            <span>Interactions</span>
+            <strong id="kpiInteractions">-</strong>
+          </div>
+          <div class="kpi-card">
+            <span>Best ML model</span>
+            <strong id="kpiModelBest">-</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel products-panel">
+        <div class="section-header">
+          <h2>Smart Product Suggestions</h2>
+          <p id="triggerInfo">Trigger: default</p>
+        </div>
+        <div class="controls-grid">
+          <div>
+            <label for="searchInput">Search keyword / product id</label>
+            <input id="searchInput" placeholder="Try: product_13" />
+          </div>
+          <div class="button-group">
+            <button id="searchBtn">Search Trigger</button>
+            <button class="secondary" id="addCartBtn">Add to Cart Trigger</button>
+            <button class="ghost" id="refreshBtn">Refresh Dashboard</button>
+          </div>
+        </div>
+        <div id="products" class="cards"></div>
+      </section>
+
+      <section class="panel chat-panel">
+        <h2>Customer Chat Assistant (RAG)</h2>
+        <div id="chatWindow" class="chat-window"></div>
+        <div class="chat-input-row">
+          <input id="chatInput" placeholder="Ask: suggest products for user_1 based on behavior" />
+          <button id="sendBtn">Send</button>
+        </div>
+      </section>
+
+      <section class="panel activity-panel">
+        <h2>Interaction Activity</h2>
+        <ul id="activityList" class="activity-list"></ul>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
